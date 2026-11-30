@@ -19,7 +19,7 @@ set-face global IllFormed ,rgb:444444+g
 add-highlighter global/tailing-ws regex '\h+$' 0:IllFormed
 # Line length limit exceeded.
 evaluate-commands %sh{
-    set -- "(jjdescription|git-commit)" 72 "python" 80 "(rust|cpp)" 100
+    set -- "(jjdescription|git-commit)" 72 "python" 80 "(rust|cpp|kotlin|java)" 100
     while [ $# -ge 2 ]; do
         cat <<EOF
 hook -group line-length-limit-highlight global WinSetOption filetype=$1 %{
