@@ -48,8 +48,18 @@ function _ps_gen {
   if [[ ${_last_command_status} != 0 ]]; then
     printf "%s" " \[\033[1;38;5;15;48;5;9m\] ${_last_command_status} \[\033[0m\]"
   fi
-  # Git status
-  GIT_PS1_SHOWDIRTYSTATE=true GIT_PS1_SHOWUNTRACKEDFILES=true GIT_PS1_SHOWCOLORHINTS=true __git_ps1
+  # JJ / Git status
+  jj --ignore-working-copy --no-pager log --no-graph --color=always -r @ -T '
+    " (" ++
+    separate(" ",
+      format_short_change_id_with_change_offset(self),
+      format_short_commit_id(commit_id),
+      bookmarks,
+      if(conflict, label("conflict", "xx")),
+      if(!empty, label("empty", "!empty")),
+      if(description, label("description placeholder", "desc")),
+    ) ++ ")"
+  ' 2> /dev/null || GIT_PS1_SHOWDIRTYSTATE=true GIT_PS1_SHOWUNTRACKEDFILES=true GIT_PS1_SHOWCOLORHINTS=true __git_ps1
   # Working directory
   printf %s " \[\033[1;38;5;12m\]\w\[\033[0m\]>\n"
 
