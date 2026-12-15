@@ -48,6 +48,7 @@ hi CursorLineNr cterm=NONE ctermfg=black ctermbg=darkgray
 hi OverLength ctermbg=darkgray
 
 autocmd FileType python    match OverLength /\%81v.\+/
+autocmd FileType markdown  match OverLength /\%81v.\+/
 autocmd FileType cpp       match OverLength /\%101v.\+/
 autocmd FileType rust      match OverLength /\%101v.\+/
 autocmd FileType kotlin    match OverLength /\%101v.\+/
